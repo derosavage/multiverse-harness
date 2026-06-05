@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Sessions — Gwen Harness{% endblock %}
+{% block page_title %}Session Management{% endblock %}
+
+{% block content %}
+<div style="max-width:1400px;margin:0 auto;">
+
+    <div class="flex-between mb-md">
+        <h3 class="section-title" style="margin:0;">All Sessions</h3>
+        <button class="btn btn-primary" id="createSessionBtn">
+            <i class="fa-solid fa-plus"></i> New Session
+        </button>
+    </div>
+
+    <div class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Session ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="sessionsTableBody">
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                            <div class="empty-state-text">Loading sessions…</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const tbody = document.getElementById('sessionsTableBody');
+
+    async function loadSessions() {
+        try {
+            const resp = await fetch('/api/sessions');
+            const data = await resp.json();
+            if (!data.success) { showEmpty('Failed to load'); return; }
+            const sessions = data.sessions || [];
+            if (sessions.length === 0) {
+                showEmpty('No sessions found. Create one to get started.');
+                return;
+            }
+            tbody.innerHTML = sessions.map(s => `
+                <tr>
+                    <td><code style="font-size:0.75rem;">${s.id || '—'}</code></td>
+                    <td><strong>${s.name || 'Unnamed'}</strong></td>
+                    <td><span class="badge badge-${s.status === 'active' ? 'success' : s.status === 'error' ? 'danger' : 'warning'}">${s.status || 'unknown'}</span></td>
+                    <td><span style="color:var(--text-muted);">${s.created_at || s.timestamp || '—'}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-sm btn-secondary session-action" data-id="${s.id}" data-action="resume">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <button class="btn btn-sm btn-secondary session-action" data-id="${s.id}" data-action="pause">
+                                <i class="fa-solid fa-pause"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger session-delete" data-id="${s.id}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Bind action buttons
+            tbody.querySelectorAll('.session-action').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    const action = btn.dataset.action;
+                    try {
+                        await fetch(`/api/sessions/${id}/action`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ action })
+                        });
+                        showToast(`Session ${action}d`);
+                        loadSessions();
+                    } catch(e) { showToast('Action failed', true); }
+                });
+            });
+
+            tbody.querySelectorAll('.session-delete').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.dataset.id;
+                    if (!confirm('Delete this session?')) return;
+                    try {
+                        await fetch(`/api/sessions/${id}`, { method: 'DELETE' });
+                        showToast('Session deleted');
+                        loadSessions();
+                    } catch(e) { showToast('Delete failed', true); }
+                });
+            });
+
+        } catch(e) { showEmpty('Error loading sessions'); }
+    }
+
+    function showEmpty(text) {
+        tbody.innerHTML = `<tr><td colspan="5">
+            <div class="empty-state">
+                <div class="empty-state-text" style="color:var(--text-muted);">${text}</div>
+            </div>
+        </td></tr>`;
+    }
+
+    function showToast(msg, isError) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = msg;
+        if (isError) toast.style.background = 'var(--accent-danger)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Create session
+    document.getElementById('createSessionBtn').addEventListener('click', async () => {
+        try {
+            const name = prompt('Session name:') || 'New Session';
+            await fetch('/api/sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name })
+            });
+            showToast('Session created');
+            loadSessions();
+        } catch(e) { showToast('Create failed', true); }
+    });
+
+    loadSessions();
+    setInterval(loadSessions, 15000); // Poll every 15s
+
+    socket.on('session_update', (data) => {
+        if (data?.session) loadSessions();
+    });
+})();
+</script>
+{% endblock %}

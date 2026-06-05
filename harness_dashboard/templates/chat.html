@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — Gwen Harness{% endblock %}
+{% block page_title %}Chat Interface{% endblock %}
+
+{% block content %}
+<div class="chat-layout" style="height:100%;">
+    <!-- Messages Area -->
+    <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble system">
+            <div>Welcome to Gwen Harness Chat. Send a command or message to get started.</div>
+            <div class="chat-bubble-time">Just now</div>
+        </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Type a message or command…" autocomplete="off"
+               aria-label="Chat message input">
+        <button class="btn-send" id="chatSendBtn" aria-label="Send message">
+            <i class="fa-solid fa-paper-plane"></i>
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const messagesEl = document.getElementById('chatMessages');
+    const inputEl = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('chatSendBtn');
+
+    function addMessage(text, type) {
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble ' + type;
+        const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        bubble.innerHTML = `<div>${text}</div><div class="chat-bubble-time">${now}</div>`;
+        messagesEl.appendChild(bubble);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function sendMessage() {
+        const text = inputEl.value.trim();
+        if (!text) return;
+        addMessage(text, 'user');
+        inputEl.value = '';
+
+        try {
+            const resp = await fetch('/api/chat/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await resp.json();
+            if (data.success && data.response) {
+                const responseText = typeof data.response === 'string'
+                    ? data.response
+                    : JSON.stringify(data.response, null, 2);
+                addMessage(responseText, 'system');
+            } else {
+                addMessage(data.error || 'Command processed, no response data.', 'system');
+            }
+        } catch (e) {
+            addMessage('⚠ Error: Could not reach server.', 'system');
+        }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // Focus input on load
+    inputEl.focus();
+})();
+</script>
+{% endblock %}

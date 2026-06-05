@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Channels — Gwen Harness{% endblock %}
+{% block page_title %}Channel Monitor{% endblock %}
+
+{% block content %}
+<div style="max-width:1400px;margin:0 auto;">
+
+    <!-- Stats summary row -->
+    <div class="stats-grid mb-md">
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Total Channels</div>
+                <div class="stat-value" id="chTotal">—</div>
+                <div class="stat-sub">All registered</div>
+            </div>
+            <div class="stat-card-icon cyan">
+                <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Online</div>
+                <div class="stat-value" id="chOnline">—</div>
+                <div class="stat-sub text-success">Healthy</div>
+            </div>
+            <div class="stat-card-icon success">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Degraded</div>
+                <div class="stat-value" id="chDegraded">—</div>
+                <div class="stat-sub text-warning">Needs attention</div>
+            </div>
+            <div class="stat-card-icon warning">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Offline</div>
+                <div class="stat-value" id="chOffline">—</div>
+                <div class="stat-sub text-danger">Down</div>
+            </div>
+            <div class="stat-card-icon danger">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="flex-between mb-md">
+        <div class="flex-center gap-sm">
+            <button class="btn btn-sm btn-secondary filter-btn active" data-filter="all">All</button>
+            <button class="btn btn-sm btn-secondary filter-btn" data-filter="active">Online</button>
+            <button class="btn btn-sm btn-secondary filter-btn" data-filter="error">Offline</button>
+        </div>
+        <button class="btn btn-sm btn-primary" id="refreshChannelsBtn">
+            <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+    </div>
+
+    <!-- Channels Table -->
+    <div class="data-table-wrapper">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Channel ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Messages/s</th>
+                    <th>Last Seen</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="channelsTableBody">
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                            <div class="empty-state-text">Loading channels…</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const tbody = document.getElementById('channelsTableBody');
+    let currentFilter = 'all';
+    let allChannels = [];
+
+    async function loadChannels() {
+        try {
+            const resp = await fetch('/api/channels?status=' + currentFilter);
+            const data = await resp.json();
+            if (!data.success) { showEmpty('Failed to load'); return; }
+            allChannels = data.channels || [];
+            updateStats(allChannels);
+            renderTable(allChannels);
+        } catch(e) { showEmpty('Error loading channels'); }
+    }
+
+    function updateStats(channels) {
+        document.getElementById('chTotal').textContent = channels.length;
+        document.getElementById('chOnline').textContent = channels.filter(c => c.status === 'active' || c.status === 'online').length;
+        document.getElementById('chDegraded').textContent = channels.filter(c => c.status === 'degraded' || c.status === 'warning').length;
+        document.getElementById('chOffline').textContent = channels.filter(c => c.status === 'error' || c.status === 'offline').length;
+    }
+
+    function renderTable(channels) {
+        if (channels.length === 0) {
+            showEmpty('No channels match this filter.');
+            return;
+        }
+        tbody.innerHTML = channels.map(c => {
+            const status = c.status || 'unknown';
+            const badgeCls = status === 'active' || status === 'online' ? 'success'
+                : status === 'error' || status === 'offline' ? 'danger'
+                : status === 'degraded' || status === 'warning' ? 'warning' : 'info';
+            return `
+                <tr>
+                    <td><code style="font-size:0.75rem;">${c.id || '—'}</code></td>
+                    <td><strong>${c.name || 'Unnamed'}</strong></td>
+                    <td><span class="badge badge-${badgeCls}">${status}</span></td>
+                    <td>${c.msg_rate || c.messages_per_sec || '—'}</td>
+                    <td><span style="color:var(--text-muted);">${c.last_seen || c.updated_at || '—'}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-sm btn-secondary channel-restart" data-id="${c.id}">
+                                <i class="fa-solid fa-rotate-right"></i> Restart
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        tbody.querySelectorAll('.channel-restart').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const id = btn.dataset.id;
+                try {
+                    await fetch(`/api/channels/${id}/restart`, { method: 'POST' });
+                    showToast('Channel restart initiated');
+                    loadChannels();
+                } catch(e) { showToast('Restart failed', true); }
+            });
+        });
+    }
+
+    function showEmpty(text) {
+        tbody.innerHTML = `<tr><td colspan="6">
+            <div class="empty-state">
+                <div class="empty-state-text" style="color:var(--text-muted);">${text}</div>
+            </div>
+        </td></tr>`;
+    }
+
+    function showToast(msg, isError) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = msg;
+        if (isError) toast.style.background = 'var(--accent-danger)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.dataset.filter;
+            loadChannels();
+        });
+    });
+
+    document.getElementById('refreshChannelsBtn').addEventListener('click', loadChannels);
+
+    loadChannels();
+    setInterval(loadChannels, 15000);
+
+    socket.on('channel_update', (data) => {
+        if (data?.channels) {
+            allChannels = data.channels;
+            updateStats(allChannels);
+            renderTable(allChannels);
+        }
+    });
+})();
+</script>
+{% endblock %}

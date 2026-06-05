@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Config — Gwen Harness{% endblock %}
+{% block page_title %}Configuration{% endblock %}
+
+{% block content %}
+<div style="max-width:1200px;margin:0 auto;">
+
+    <div class="config-grid">
+
+        <!-- Create / Edit Config -->
+        <div class="config-panel">
+            <h3>
+                <i class="fa-solid fa-pen-to-square" style="margin-right:8px;color:var(--accent-primary);"></i>
+                Create Configuration
+            </h3>
+            <form id="configForm">
+                <div class="form-group">
+                    <label for="configName">Config Name</label>
+                    <input type="text" id="configName" placeholder="e.g. production-settings" required>
+                </div>
+                <div class="form-group">
+                    <label for="configValue">Value (JSON)</label>
+                    <textarea id="configValue" rows="6" placeholder='{"key": "value"}'></textarea>
+                </div>
+                <div class="form-row">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Config
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="clearFormBtn">Clear</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Saved Configs -->
+        <div class="config-panel">
+            <h3>
+                <i class="fa-solid fa-folder-tree" style="margin-right:8px;color:var(--accent-primary);"></i>
+                Saved Configurations
+            </h3>
+            <div id="configsList">
+                <div class="empty-state">
+                    <div class="empty-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                    <div class="empty-state-text">Loading configurations…</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const form = document.getElementById('configForm');
+    const nameInput = document.getElementById('configName');
+    const valueInput = document.getElementById('configValue');
+    const configsList = document.getElementById('configsList');
+
+    async function loadConfigs() {
+        try {
+            const resp = await fetch('/api/configs');
+            const data = await resp.json();
+            if (!data.success) { showEmpty('Failed to load configs'); return; }
+            const configs = data.configs || [];
+            if (configs.length === 0) {
+                configsList.innerHTML = `<div class="empty-state">
+                    <div class="empty-state-text" style="color:var(--text-muted);">No configurations saved yet.</div>
+                </div>`;
+                return;
+            }
+            configsList.innerHTML = configs.map(c => `
+                <div class="glass-card" style="padding:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+                    <div style="flex:1;min-width:0;">
+                        <strong style="font-size:0.9rem;">${c.name || c.id || 'Unnamed'}</strong>
+                        <div style="font-size:0.75rem;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;">
+                            ${typeof c.value === 'string' ? c.value.substring(0, 80) : JSON.stringify(c.value || {}).substring(0, 80)}
+                        </div>
+                    </div>
+                    <div class="action-btns" style="flex-shrink:0;margin-left:12px;">
+                        <button class="btn btn-sm btn-secondary config-edit" data-id="${c.id || c.name}"
+                                data-name="${c.name || ''}" data-value="${encodeURIComponent(typeof c.value === 'string' ? c.value : JSON.stringify(c.value || {}))}">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger config-delete" data-id="${c.id || c.name}">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Bind edit buttons
+            configsList.querySelectorAll('.config-edit').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    nameInput.value = btn.dataset.name;
+                    valueInput.value = decodeURIComponent(btn.dataset.value);
+                    nameInput.focus();
+                });
+            });
+
+            // Bind delete buttons
+            configsList.querySelectorAll('.config-delete').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    if (!confirm('Delete this configuration?')) return;
+                    try {
+                        await fetch('/api/configs/' + btn.dataset.id, { method: 'DELETE' });
+                        showToast('Config deleted');
+                        loadConfigs();
+                    } catch(e) { showToast('Delete failed', true); }
+                });
+            });
+
+        } catch(e) { showEmpty('Error loading configs'); }
+    }
+
+    function showEmpty(text) {
+        configsList.innerHTML = `<div class="empty-state">
+            <div class="empty-state-text" style="color:var(--text-muted);">${text}</div>
+        </div>`;
+    }
+
+    function showToast(msg, isError) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = msg;
+        if (isError) toast.style.background = 'var(--accent-danger)';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Submit form
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const rawValue = valueInput.value.trim();
+        if (!name) return;
+
+        let parsedValue;
+        try {
+            parsedValue = rawValue ? JSON.parse(rawValue) : {};
+        } catch {
+            showToast('Invalid JSON in value field', true);
+            return;
+        }
+
+        try {
+            await fetch('/api/configs', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, value: parsedValue })
+            });
+            showToast('Config saved');
+            form.reset();
+            loadConfigs();
+        } catch(err) { showToast('Save failed', true); }
+    });
+
+    document.getElementById('clearFormBtn').addEventListener('click', () => form.reset());
+
+    loadConfigs();
+})();
+</script>
+{% endblock %}
