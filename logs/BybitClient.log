@@ -1,0 +1,146 @@
+2026-06-07 21:31:15 | [32mINFO[0m | Danvas1.BybitClient  | __init__             | Bybit Client initialized (Testnet: False)
+2026-06-07 21:37:10 | [32mINFO[0m | Danvas1.BybitClient  | __init__             | Bybit Client initialized (Testnet: False)
+2026-06-07 21:37:12 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:12).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:37:12 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:12).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:37:13 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:13).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:37:13 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:13).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:37:16 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:16).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:37:16 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:16).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:37:19 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:19).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:37:19 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:19).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:37:22 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:37:22).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:38:23 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:23).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:38:23 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:23).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:38:24 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:24).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:38:25 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:25).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:38:28 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:28).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:38:28 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:28).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:38:31 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:31).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:38:31 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:31).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:38:34 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:38:34).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:39:34 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:34).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:39:34 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:34).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:39:35 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:35).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:39:35 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:35).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:39:38 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:38).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:39:39 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:39).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:39:42 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:42).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:39:42 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:42).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:39:45 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:39:45).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:40:45 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:45).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:40:46 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:46).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:40:46 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:46).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:40:46 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:46).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:40:49 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:49).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:40:49 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:49).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:40:52 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:52).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:40:52 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:52).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:40:55 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:40:55).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:41:56 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:41:56).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:41:57 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:41:57).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:41:58 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:41:58).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:41:58 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:41:58).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:42:02 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:42:02).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:42:02 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:42:02).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:42:05 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:42:05).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:42:06 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:42:06).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:42:09 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:42:09).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:43:09 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:09).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:43:10 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:10).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:43:10 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:10).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:43:11 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:11).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:43:14 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:14).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:43:14 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:14).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:43:17 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:17).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:43:18 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:18).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:43:21 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:43:21).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:44:22 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:22).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:44:22 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:22).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:44:23 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:23).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:44:23 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:23).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:44:26 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:26).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:44:26 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:26).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:44:29 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:29).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:44:29 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:29).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:44:32 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:44:32).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:45:32 | [31mERROR[0m | Danvas1.BybitClient  | test_connection      | Connection test failed: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:32).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:45:33 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:33).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:45:33 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:33).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:45:33 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:33).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:45:36 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:36).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:45:37 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:37).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:45:40 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:40).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
+2026-06-07 21:45:40 | [31mERROR[0m | Danvas1.BybitClient  | get_wallet_balance   | Error getting wallet balance: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:40).
+Request → GET https://api.bybit.com/v5/account/wallet-balance: accountType=UNIFIED.
+2026-06-07 21:45:43 | [31mERROR[0m | Danvas1.BybitClient  | get_positions        | Error getting positions: Http status code is not 200. (ErrCode: 401) (ErrTime: 18:45:43).
+Request → GET https://api.bybit.com/v5/position/list: category=linear&settleCoin=USDT.
