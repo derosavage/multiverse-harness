@@ -22,6 +22,8 @@ from typing import Any, Callable, Dict, List, Optional
 
 from fury import create_tool
 
+from .tokenizer import count_tokens
+
 logger = logging.getLogger("gwen.marketplace")
 
 

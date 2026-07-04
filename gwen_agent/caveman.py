@@ -13,6 +13,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Dict, List, Optional
 
+from .tokenizer import count_tokens, estimate_cost, format_cost
+
 logger = logging.getLogger("gwen.caveman")
 
 # ── Caveman Mode Levels ───────────────────────────────────────────────────────
@@ -152,32 +154,44 @@ class CavemanStatsTracker:
             session_start=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         )
 
-    def record_input(self, text: str) -> None:
-        """Record input length (rough token estimate)."""
-        self._stats.estimated_input += len(text.split())
+    def record_input(self, text: str, provider: str = "local") -> None:
+        """Record input length using exact token count."""
+        self._stats.estimated_input += count_tokens(text, provider=provider)
 
-    def record_output(self, text: str) -> None:
-        """Record an output chunk's estimated savings."""
-        self._stats.update_output(len(text.split()))
+    def record_output(self, text: str, provider: str = "local") -> None:
+        """Record an output chunk's exact token count and estimated normal."""
+        actual = count_tokens(text, provider=provider)
+        self._stats.estimated_output_actual += actual
+        # Estimate: caveman output is ~1/3 of normal verbosity
+        self._stats.estimated_output_normal += actual * 3
+        self._stats.compression_ratio = (
+            self._stats.estimated_output_actual / self._stats.estimated_output_normal
+            if self._stats.estimated_output_normal > 0
+            else 1.0
+        )
 
     @property
     def stats(self) -> TokenStats:
         return self._stats
 
-    def format_report(self) -> str:
+    def format_report(self, provider: str = "local") -> str:
         """Format a human-readable stats report."""
         s = self._stats
+        cost = estimate_cost(s.estimated_input, s.estimated_output_actual, provider=provider)
+        saved_cost = estimate_cost(0, s.tokens_saved, provider=provider)
         lines = [
             "🪨 Caveman Mode Stats",
             f"  Level: {_current_level}",
             f"  Session: {s.session_start}",
-            f"  Estimated normal tokens: {s.estimated_output_normal}",
-            f"  Actual output tokens:    {s.estimated_output_actual}",
-            f"  Tokens saved:            {s.tokens_saved}",
-            f"  Compression:             {s.savings_percent:.1f}%",
+            f"  Input tokens:           {s.estimated_input}",
+            f"  Estimated normal:       {s.estimated_output_normal}",
+            f"  Actual output:          {s.estimated_output_actual}",
+            f"  Tokens saved:           {s.tokens_saved}",
+            f"  Compression:            {s.savings_percent:.1f}%",
+            f"  Session cost:           {format_cost(cost)}",
         ]
         if s.tokens_saved > 0:
-            lines.append(f"  ~${s.tokens_saved * 0.00003:.4f} saved (at $3/M tokens)")
+            lines.append(f"  Cost saved:             {format_cost(saved_cost)}")
         return "\n".join(lines)
 
 
