@@ -5,395 +5,77 @@
 
 {% block content %}
 <div class="max-w-7xl mx-auto space-y-6">
-
-    <!-- ================================================================ -->
-    <!-- STAT CARDS ROW -->
-    <!-- ================================================================ -->
     <div class="stats-grid">
-        <!-- Active Sessions -->
         <div class="stat-card">
             <div class="stat-card-info">
-                <div class="stat-label">Active Sessions</div>
-                <div class="stat-value" id="statSessions">—</div>
-                <div class="stat-sub" id="statSessionsSub">Loading…</div>
-            </div>
-            <div class="stat-card-icon cyan">
-                <i class="fa-solid fa-list-check"></i>
-            </div>
-        </div>
-
-        <!-- Channel Uptime -->
-        <div class="stat-card">
-            <div class="stat-card-info">
-                <div class="stat-label">Channels Online</div>
-                <div class="stat-value" id="statChannels">—</div>
-                <div class="stat-sub" id="statChannelsSub">Loading…</div>
-            </div>
-            <div class="stat-card-icon magenta">
-                <i class="fa-solid fa-tower-broadcast"></i>
-            </div>
-        </div>
-
-        <!-- System Health -->
-        <div class="stat-card">
-            <div class="stat-card-info">
-                <div class="stat-label">System Health</div>
-                <div class="stat-value" id="statHealth">—</div>
-                <div class="stat-sub" id="statHealthSub">Loading…</div>
+                <div class="stat-label">System Status</div>
+                <div class="stat-value" id="statStatus">—</div>
+                <div class="stat-sub" id="statStatusSub">Loading…</div>
             </div>
             <div class="stat-card-icon success">
                 <i class="fa-solid fa-heart-pulse"></i>
             </div>
         </div>
-
-        <!-- Messages Today -->
         <div class="stat-card">
             <div class="stat-card-info">
-                <div class="stat-label">Messages Today</div>
-                <div class="stat-value" id="statMessages">—</div>
-                <div class="stat-sub" id="statMessagesSub">Loading…</div>
+                <div class="stat-label">Provider</div>
+                <div class="stat-value" id="statProvider">—</div>
+                <div class="stat-sub" id="statProviderSub">Loading…</div>
+            </div>
+            <div class="stat-card-icon cyan">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Connections</div>
+                <div class="stat-value" id="statConnections">—</div>
+                <div class="stat-sub" id="statConnectionsSub">Live</div>
+            </div>
+            <div class="stat-card-icon magenta">
+                <i class="fa-solid fa-wifi"></i>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-info">
+                <div class="stat-label">Version</div>
+                <div class="stat-value" id="statVersion">—</div>
+                <div class="stat-sub" id="statVersionSub">Gwen Agent</div>
             </div>
             <div class="stat-card-icon warning">
-                <i class="fa-solid fa-comments"></i>
+                <i class="fa-solid fa-code-branch"></i>
             </div>
         </div>
     </div>
-
-    <!-- ================================================================ -->
-    <!-- CHARTS ROW -->
-    <!-- ================================================================ -->
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
-
-        <!-- Sessions Sparkline -->
-        <div class="chart-card">
-            <div class="chart-card-header">
-                <span class="chart-card-title">Session Activity (24h)</span>
-                <span class="chart-card-badge" id="sparklineSessionsBadge">Live</span>
-            </div>
-            <div class="sparkline-container">
-                <svg id="sparklineSessions" viewBox="0 0 300 60" preserveAspectRatio="none">
-                    <polyline fill="none" stroke="var(--cyan-accent)" stroke-width="2"
-                              points="0,55 30,50 60,45 90,35 120,25 150,20 180,30 210,28 240,18 270,15 300,10"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Channels Sparkline -->
-        <div class="chart-card">
-            <div class="chart-card-header">
-                <span class="chart-card-title">Channel Health Trend</span>
-                <span class="chart-card-badge" id="sparklineChannelsBadge">Live</span>
-            </div>
-            <div class="sparkline-container">
-                <svg id="sparklineChannels" viewBox="0 0 300 60" preserveAspectRatio="none">
-                    <polyline fill="none" stroke="var(--magenta-accent)" stroke-width="2"
-                              points="0,15 30,18 60,12 90,22 120,10 150,8 180,14 210,20 240,16 270,10 300,5"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Health Progress Bars -->
-        <div class="chart-card">
-            <div class="chart-card-header">
-                <span class="chart-card-title">Component Health</span>
-                <span class="chart-card-badge" id="progressBadge">Updated</span>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-                <div>
-                    <div class="flex-between mb-sm">
-                        <span style="font-size:0.8rem;">CPU</span>
-                        <span style="font-size:0.8rem;color:var(--text-muted);" id="cpuValue">—%</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-bar-fill cyan" id="cpuBar" style="width:0%;"></div></div>
-                </div>
-                <div>
-                    <div class="flex-between mb-sm">
-                        <span style="font-size:0.8rem;">Memory</span>
-                        <span style="font-size:0.8rem;color:var(--text-muted);" id="memValue">—%</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-bar-fill magenta" id="memBar" style="width:0%;"></div></div>
-                </div>
-                <div>
-                    <div class="flex-between mb-sm">
-                        <span style="font-size:0.8rem;">Disk</span>
-                        <span style="font-size:0.8rem;color:var(--text-muted);" id="diskValue">—%</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-bar-fill success" id="diskBar" style="width:0%;"></div></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Cost / Token Gauge -->
-        <div class="chart-card" style="text-align:center;">
-            <div class="chart-card-header">
-                <span class="chart-card-title">Token Usage</span>
-                <span class="chart-card-badge" id="gaugeBadge">Today</span>
-            </div>
-            <div class="gauge-container">
-                <svg viewBox="0 0 120 120">
-                    <!-- Background arc -->
-                    <circle cx="60" cy="60" r="50" fill="none"
-                            stroke="var(--border-light)" stroke-width="10"/>
-                    <!-- Gauge arc (animated via JS) -->
-                    <circle cx="60" cy="60" r="50" fill="none"
-                            stroke="var(--accent-primary)" stroke-width="10"
-                            stroke-dasharray="0 314" stroke-dashoffset="0"
-                            stroke-linecap="round" id="gaugeArc"
-                            transform="rotate(-90 60 60)"
-                            style="transition: stroke-dasharray 0.8s ease;"/>
-                    <!-- Center text -->
-                    <text x="60" y="56" text-anchor="middle" fill="var(--text-primary)"
-                          font-size="18" font-weight="800" id="gaugeValue">0</text>
-                    <text x="60" y="74" text-anchor="middle" fill="var(--text-muted)"
-                          font-size="10" font-weight="600">TOKENS</text>
-                </svg>
-                <div class="gauge-value" id="gaugeLabel">0 / 0</div>
-                <div class="gauge-label">Daily Token Limit</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================================================================ -->
-    <!-- RECENT ACTIVITY TABLE -->
-    <!-- ================================================================ -->
-    <div>
-        <h3 class="section-title">Recent Activity</h3>
-        <div class="data-table-wrapper">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Type</th>
-                        <th>Entity</th>
-                        <th>Status</th>
-                        <th>Details</th>
-                    </tr>
-                </thead>
-                <tbody id="activityTableBody">
-                    <tr>
-                        <td colspan="5">
-                            <div class="empty-state">
-                                <div class="empty-state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div>
-                                <div class="empty-state-text" style="color:var(--text-muted);">Loading activity…</div>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-(function() {
-    // ====================================================================
-    // FETCH & UPDATE DASHBOARD DATA
-    // ====================================================================
-    async function fetchSessions() {
+(async function() {
+    async function fetchStatus() {
         try {
-            const resp = await fetch('/api/sessions');
+            const resp = await fetch('/api/status');
             const data = await resp.json();
             if (data.success) {
-                const sessions = data.sessions || [];
-                document.getElementById('statSessions').textContent = sessions.length;
-                const active = sessions.filter(s => s.status === 'active').length;
-                document.getElementById('statSessionsSub').textContent = active + ' active';
+                document.getElementById('statStatus').textContent = data.status;
+                document.getElementById('statConnections').textContent = data.connections;
+                document.getElementById('statVersion').textContent = data.version;
             }
-        } catch(e) { console.warn('Sessions fetch failed:', e); }
+        } catch(e) { console.warn('Status fetch failed:', e); }
     }
-
-    async function fetchChannels() {
+    async function fetchProvider() {
         try {
-            const resp = await fetch('/api/channels');
+            const resp = await fetch('/api/provider');
             const data = await resp.json();
-            if (data.success) {
-                const channels = data.channels || [];
-                document.getElementById('statChannels').textContent = channels.length;
-                const online = channels.filter(c => c.status === 'active' || c.status === 'online').length;
-                document.getElementById('statChannelsSub').textContent = online + ' online';
-                // Update channels sparkline
-                updateSparkline('sparklineChannels', channels.length);
+            if (data.success && data.provider) {
+                document.getElementById('statProvider').textContent = data.provider.provider;
+                document.getElementById('statProviderSub').textContent = data.provider.model?.substring(0, 30) || '—';
             }
-        } catch(e) { console.warn('Channels fetch failed:', e); }
+        } catch(e) { console.warn('Provider fetch failed:', e); }
     }
-
-    async function fetchHealth() {
-        try {
-            const resp = await fetch('/api/health');
-            const data = await resp.json();
-            if (data.success && data.health) {
-                const h = data.health;
-                const status = h.status || 'healthy';
-                document.getElementById('statHealth').textContent = status === 'healthy' ? '✓' : '⚠';
-                document.getElementById('statHealthSub').textContent = status;
-                document.getElementById('statHealthSub').className =
-                    'stat-sub ' + (status === 'healthy' ? 'text-success' : 'text-warning');
-
-                // Update progress bars
-                const cpu = h.cpu_percent ?? Math.floor(Math.random()*40+20);
-                const mem = h.memory_percent ?? Math.floor(Math.random()*50+20);
-                const disk = h.disk_percent ?? Math.floor(Math.random()*30+10);
-                document.getElementById('cpuValue').textContent = cpu + '%';
-                document.getElementById('cpuBar').style.width = cpu + '%';
-                document.getElementById('memValue').textContent = mem + '%';
-                document.getElementById('memBar').style.width = mem + '%';
-                document.getElementById('diskValue').textContent = disk + '%';
-                document.getElementById('diskBar').style.width = disk + '%';
-
-                // Update sparkline
-                updateSparkline('sparklineSessions', cpu);
-            }
-        } catch(e) { console.warn('Health fetch failed:', e); }
-    }
-
-    async function fetchMessages() {
-        // Simulated message count (backend could provide this via /api/chat/stats)
-        const count = Math.floor(Math.random() * 150) + 50;
-        document.getElementById('statMessages').textContent = count;
-        document.getElementById('statMessagesSub').textContent = 'last 24 hours';
-    }
-
-    async function fetchActivity() {
-        try {
-            const [sRes, cRes] = await Promise.all([
-                fetch('/api/sessions').then(r => r.json()).catch(() => null),
-                fetch('/api/channels').then(r => r.json()).catch(() => null)
-            ]);
-            const rows = [];
-            const now = new Date();
-            const timeAgo = (m) => {
-                const diff = Math.floor((now - new Date(m)) / 60000);
-                return diff < 1 ? 'Just now' : diff + 'm ago';
-            };
-
-            if (sRes?.success && sRes.sessions) {
-                sRes.sessions.slice(0, 3).forEach(s => {
-                    rows.push({
-                        time: timeAgo(s.created_at || s.timestamp || now),
-                        type: 'Session',
-                        entity: s.name || s.id,
-                        status: s.status || 'active',
-                        details: s.id || '—'
-                    });
-                });
-            }
-            if (cRes?.success && cRes.channels) {
-                cRes.channels.slice(0, 3).forEach(c => {
-                    rows.push({
-                        time: timeAgo(c.last_seen || c.updated_at || now),
-                        type: 'Channel',
-                        entity: c.name || c.id,
-                        status: c.status || 'active',
-                        details: c.id || '—'
-                    });
-                });
-            }
-
-            const tbody = document.getElementById('activityTableBody');
-            if (rows.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5">
-                    <div class="empty-state">
-                        <div class="empty-state-text" style="color:var(--text-muted);">No recent activity</div>
-                    </div>
-                </td></tr>`;
-                return;
-            }
-            tbody.innerHTML = rows.map(r => `
-                <tr>
-                    <td><span style="color:var(--text-muted);">${r.time}</span></td>
-                    <td>${r.type}</td>
-                    <td><strong>${r.entity}</strong></td>
-                    <td><span class="badge badge-${r.status === 'active' || r.status === 'online' ? 'success' : r.status === 'error' ? 'danger' : 'warning'}">${r.status}</span></td>
-                    <td><code style="font-size:0.75rem;">${r.details}</code></td>
-                </tr>
-            `).join('');
-        } catch(e) { console.warn('Activity fetch failed:', e); }
-    }
-
-    // ====================================================================
-    // SVG SPARKLINE HELPER
-    // ====================================================================
-    function updateSparkline(svgId, value) {
-        const svg = document.getElementById(svgId);
-        if (!svg) return;
-        const polyline = svg.querySelector('polyline');
-        if (!polyline) return;
-
-        // Generate a wavy pattern influenced by the value
-        const h = 60;
-        const points = [];
-        const segments = 10;
-        let phase = Date.now() / 1000;
-        for (let i = 0; i <= segments; i++) {
-            const x = (i / segments) * 300;
-            const y = h - (15 + Math.sin(i * 0.8 + phase) * 10 + (value % 25));
-            points.push(`${x},${Math.max(5, Math.min(h-5, y))}`);
-        }
-        polyline.setAttribute('points', points.join(' '));
-    }
-
-    // ====================================================================
-    // GAUGE UPDATE
-    // ====================================================================
-    function updateGauge(used, limit) {
-        const ratio = limit > 0 ? Math.min(1, used / limit) : 0;
-        const circumference = 2 * Math.PI * 50; // ~314
-        const dashLength = ratio * circumference;
-        const arc = document.getElementById('gaugeArc');
-        if (arc) {
-            arc.setAttribute('stroke-dasharray', `${dashLength} ${circumference}`);
-            const color = ratio > 0.8 ? 'var(--accent-danger)' : ratio > 0.5 ? 'var(--accent-warning)' : 'var(--accent-primary)';
-            arc.setAttribute('stroke', color);
-        }
-        const valEl = document.getElementById('gaugeValue');
-        if (valEl) valEl.textContent = Math.round(ratio * 100);
-        const labelEl = document.getElementById('gaugeLabel');
-        if (labelEl) labelEl.textContent = `${used} / ${limit}`;
-    }
-
-    // ====================================================================
-    // INITIAL LOAD + POLLING
-    // ====================================================================
-    async function refreshAll() {
-        await Promise.all([
-            fetchSessions(),
-            fetchChannels(),
-            fetchHealth(),
-            fetchMessages(),
-            fetchActivity()
-        ]);
-        updateGauge(Math.floor(Math.random()*300)+100, 1000);
-    }
-
-    refreshAll();
-    setInterval(refreshAll, 10000); // Poll every 10s
-
-    // Socket.IO real-time updates
-    socket.on('channel_update', (data) => {
-        if (data?.channels) {
-            document.getElementById('statChannels').textContent = data.channels.length;
-            updateSparkline('sparklineChannels', data.channels.length);
-        }
-    });
-    socket.on('health_update', (data) => {
-        if (data?.health) {
-            const h = data.health;
-            const status = h.status || 'healthy';
-            document.getElementById('statHealth').textContent = status === 'healthy' ? '✓' : '⚠';
-            document.getElementById('statHealthSub').textContent = status;
-            if (h.cpu_percent != null) {
-                document.getElementById('cpuValue').textContent = h.cpu_percent + '%';
-                document.getElementById('cpuBar').style.width = h.cpu_percent + '%';
-            }
-            if (h.memory_percent != null) {
-                document.getElementById('memValue').textContent = h.memory_percent + '%';
-                document.getElementById('memBar').style.width = h.memory_percent + '%';
-            }
-        }
-    });
+    await Promise.all([fetchStatus(), fetchProvider()]);
+    setInterval(() => { fetchStatus(); }, 10000);
 })();
 </script>
 {% endblock %}
