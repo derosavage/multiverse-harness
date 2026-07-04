@@ -1,3 +1,4 @@
+import asyncio
 import os
 import time
 from datetime import datetime
@@ -10,6 +11,7 @@ from .config import config
 from .services.session_manager import SessionManager
 from .services.channel_monitor import ChannelMonitor
 from .services.health_checker import HealthChecker
+from .services.gwen_bridge import get_agent, GwenStreamingChat
 
 
 # Initialize Flask app
@@ -206,6 +208,36 @@ def handle_connect():
     connected_clients.add(client_id)
     emit('connected', {'client_id': client_id, 'timestamp': datetime.now().isoformat()})
 
+
+@socketio.on('gwen_chat')
+def handle_gwen_chat(data):
+    """Stream a GwenAgent chat response via SocketIO events."""
+    message = (data or {}).get('message', '').strip()
+    reasoning = (data or {}).get('reasoning', True)
+    if not message:
+        emit('gwen_error', {'text': 'Message is empty'})
+        return
+
+    # Run the async streaming generator in a background task,
+    # emitting events back to the client as they arrive.
+    def run_stream():
+        import asyncio
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        try:
+            agent = get_agent()
+            chat = GwenStreamingChat(agent)
+            async def stream_and_emit():
+                async for event in chat.stream(message, reasoning=reasoning):
+                    socketio.emit('gwen_event', event, room=request.sid)
+                socketio.emit('gwen_event', {'type': 'done'}, room=request.sid)
+            loop.run_until_complete(stream_and_emit())
+        finally:
+            loop.close()
+
+    import threading
+    thread = threading.Thread(target=run_stream, daemon=True)
+    thread.start()
 
 
 @socketio.on('disconnect')
