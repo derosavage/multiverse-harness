@@ -105,6 +105,14 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--caveman",
+        type=str,
+        default=None,
+        choices=["off", "lite", "full", "ultra", "wenyan"],
+        help="Caveman mode level (off/lite/full/ultra/wenyan). Cuts output tokens ~65%%.",
+    )
+
+    parser.add_argument(
         "--suppress-logs",
         action="store_true",
         help="Suppress Fury startup logs",
@@ -153,6 +161,12 @@ def main() -> None:
         for d in plugin_dirs:
             print(f"  {d}")
         sys.exit(0)
+
+    # Activate caveman mode if requested
+    from .caveman import activate as caveman_activate, list_levels as caveman_levels
+    if args.caveman:
+        msg = caveman_activate(args.caveman)
+        print(f"  {msg}")
 
     agent = GwenAgent(
         model=model,

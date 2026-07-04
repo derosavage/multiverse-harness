@@ -13,6 +13,7 @@ import os
 from typing import Any, AsyncGenerator, Dict, Optional
 
 from gwen_agent import GwenAgent
+from gwen_agent.caveman import get_config as caveman_get_config, get_prompt_section, list_levels as caveman_list_levels, format_stats as caveman_format_stats
 from gwen_agent.providers import get_provider_config, ProviderConfig, PROVIDER_REGISTRY, list_providers
 
 logger = logging.getLogger("gwen_bridge")

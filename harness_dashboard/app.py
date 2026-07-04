@@ -12,6 +12,7 @@ from .services.session_manager import SessionManager
 from .services.channel_monitor import ChannelMonitor
 from .services.health_checker import HealthChecker
 from .services.gwen_bridge import get_agent, GwenStreamingChat, switch_provider, get_provider_info, list_providers as list_provider_names
+from .services.gwen_bridge import caveman_get_config, caveman_list_levels, caveman_format_stats
 
 
 # Initialize Flask app
@@ -221,6 +222,24 @@ def change_provider():
         return jsonify({'success': False, 'error': str(e)}), 400
     except Exception as e:
         return jsonify({'success': False, 'error': str(e)}), 500
+
+
+# ============================================================================
+# API Routes - Caveman Mode
+# ============================================================================
+
+@app.route('/api/caveman', methods=['GET'])
+def get_caveman_status():
+    """Get current caveman mode status."""
+    cfg = caveman_get_config()
+    return jsonify({
+        'success': True,
+        'caveman': {
+            'level': cfg.level,
+            'levels': caveman_list_levels(),
+            'stats': caveman_format_stats(),
+        }
+    })
 
 
 # ============================================================================

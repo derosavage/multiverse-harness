@@ -8,6 +8,13 @@ from termcolor import cprint
 
 from fury import Agent, HistoryManager
 
+from .caveman import (
+    activate as caveman_activate,
+    get_config as caveman_config,
+    get_prompt_section as caveman_prompt_section,
+    format_stats as caveman_stats,
+    list_levels as caveman_levels,
+)
 from .marketplace import MarketplaceManager
 from .memory import load_context_files, read_memory, write_memory
 from .personality import build_gwen_prompt
@@ -101,10 +108,12 @@ class GwenAgent:
         cwd = os.getcwd()
         context_files = load_context_files() if not self.no_memory else []
         marketplace_section = self._marketplace.build_marketplace_prompt() if self._marketplace.loaded_plugins else ""
+        caveman_section = caveman_prompt_section()
         return build_gwen_prompt(
             cwd=cwd,
             context_files=context_files,
             marketplace_section=marketplace_section,
+            caveman_section=caveman_section,
         )
 
     # ── Properties ────────────────────────────────────────────────────────────
@@ -242,6 +251,19 @@ class GwenAgent:
                 self._history_manager = HistoryManager(agent=self._agent)
                 cprint("🧹 History cleared.", "yellow")
                 continue
+            if user_input.lower() == "/caveman":
+                print(caveman_levels())
+                continue
+            if user_input.lower().startswith("/caveman "):
+                level = user_input[len("/caveman "):].strip()
+                msg = caveman_activate(level)
+                cprint(f"  {msg}", "yellow")
+                # Rebuild system prompt with caveman section
+                self._agent._system_prompt = self._build_system_prompt()
+                continue
+            if user_input.lower() == "/caveman-stats":
+                print(caveman_stats())
+                continue
             if user_input.lower() == "/help":
                 self._show_help()
                 continue
@@ -311,6 +333,9 @@ class GwenAgent:
       /clear          Clear conversation history
       /memory         Show saved memory (MEMORY.md)
       /remember ...   Save a note to memory
+      /caveman        Show caveman mode levels
+      /caveman <lvl>  Activate caveman mode (off/lite/full/ultra/wenyan)
+      /caveman-stats  Show token savings
 
     Press Ctrl+C or Ctrl+D to exit at any time.
             """
