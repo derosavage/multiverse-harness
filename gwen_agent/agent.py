@@ -77,7 +77,7 @@ class GwenAgent:
         # History manager with auto-compaction
         self._history_manager = HistoryManager(
             agent=self._agent,
-            targets_context_length=context_window,
+            context_window=context_window,
         )
 
         self._history: List[Dict[str, Any]] = []
