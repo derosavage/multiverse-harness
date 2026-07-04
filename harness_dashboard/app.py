@@ -11,7 +11,7 @@ from .config import config
 from .services.session_manager import SessionManager
 from .services.channel_monitor import ChannelMonitor
 from .services.health_checker import HealthChecker
-from .services.gwen_bridge import get_agent, GwenStreamingChat
+from .services.gwen_bridge import get_agent, GwenStreamingChat, switch_provider, get_provider_info, list_providers as list_provider_names
 
 
 # Initialize Flask app
@@ -184,6 +184,43 @@ def get_health():
 def get_detailed_health():
     health_data = health_checker.get_detailed_health()
     return jsonify({'success': True, 'health': health_data})
+
+
+# ============================================================================
+# API Routes - Provider
+# ============================================================================
+
+@app.route('/api/provider', methods=['GET'])
+def get_current_provider():
+    """Get current LLM provider info."""
+    try:
+        info = get_provider_info()
+        return jsonify({'success': True, 'provider': info})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/provider/switch', methods=['POST'])
+def change_provider():
+    """Switch to a different LLM provider."""
+    data = request.get_json() or {}
+    provider_name = data.get('provider', '').strip().lower()
+    if not provider_name:
+        return jsonify({'success': False, 'error': 'Provider name required'}), 400
+    try:
+        cfg = switch_provider(provider_name)
+        return jsonify({
+            'success': True,
+            'provider': {
+                'provider': cfg.provider,
+                'model': cfg.model,
+                'base_url': cfg.base_url,
+            }
+        })
+    except ValueError as e:
+        return jsonify({'success': False, 'error': str(e)}), 400
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
 
 
 # ============================================================================

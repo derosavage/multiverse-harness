@@ -5,6 +5,7 @@ import asyncio
 import sys
 
 from .agent import GwenAgent
+from .providers import get_provider_config, list_providers
 
 
 def parse_args() -> argparse.Namespace:
@@ -14,24 +15,39 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Examples:\n"
-            "  gwen --model unsloth/GLM-4.6V-Flash-GGUF:Q8_0\n"
+            "  gwen --provider openrouter\n"
+            "  gwen --provider ollama\n"
+            "  gwen --provider local\n"
             "  gwen --model my-model --base-url http://localhost:8000/v1 --no-reasoning\n"
-            "  gwen --model my-model --no-memory\n"
         ),
+    )
+
+    parser.add_argument(
+        "--provider",
+        type=str,
+        default=None,
+        help="LLM provider (openrouter, openai, google, deepseek, grok, atlascloud, minimax, custom, ollama, local). "
+             "Overrides LLM_PROVIDER env var. See --list-providers for details.",
+    )
+
+    parser.add_argument(
+        "--list-providers",
+        action="store_true",
+        help="Show available providers and exit",
     )
 
     parser.add_argument(
         "--model",
         type=str,
-        default="unsloth/GLM-4.6V-Flash-GGUF:Q8_0",
-        help="Model name to use (default: unsloth/GLM-4.6V-Flash-GGUF:Q8_0)",
+        default=None,
+        help="Model name (overrides provider default and AI_CODE_GEN_MODEL)",
     )
 
     parser.add_argument(
         "--base-url",
         type=str,
-        default="http://127.0.0.1:8080/v1",
-        help="OpenAI-compatible API base URL (default: http://127.0.0.1:8080/v1)",
+        default=None,
+        help="OpenAI-compatible API base URL (overrides provider default and LLM_PROXY_URL)",
     )
 
     parser.add_argument(
@@ -87,17 +103,34 @@ def main() -> None:
     """Main entry point for the Gwen CLI."""
     args = parse_args()
 
+    # Handle --list-providers
+    if args.list_providers:
+        print(list_providers())
+        sys.exit(0)
+
+    # Resolve provider config
+    if args.provider:
+        cfg = get_provider_config(args.provider)
+    else:
+        cfg = get_provider_config()  # reads LLM_PROVIDER env var
+
+    # CLI flags override provider config
+    model = args.model or cfg.model
+    base_url = args.base_url or cfg.base_url
+    api_key = args.api_key or cfg.api_key
+    context_window = args.context_window or cfg.context_window
+
     generation_params = {
         "temperature": args.temperature,
         "max_tokens": args.max_tokens,
     }
 
     agent = GwenAgent(
-        model=args.model,
-        base_url=args.base_url,
-        api_key=args.api_key,
+        model=model,
+        base_url=base_url,
+        api_key=api_key,
         generation_params=generation_params,
-        context_window=args.context_window,
+        context_window=context_window,
         suppress_logs=args.suppress_logs,
         no_memory=args.no_memory,
     )

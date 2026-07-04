@@ -1,8 +1,10 @@
 """
 Gwen Bridge — connects the Fury-powered GwenAgent to the dashboard SocketIO layer.
 
-This service instantiates a GwenAgent and exposes an async generator that the
-dashboard's SocketIO event handlers consume for real-time streaming chat.
+Provider selection: set LLM_PROVIDER env var to one of:
+  openrouter, openai, google, deepseek, grok, atlascloud, minimax, custom, ollama, local
+
+See gwen_agent/providers.py for full provider registry.
 """
 
 import asyncio
@@ -11,41 +13,86 @@ import os
 from typing import Any, AsyncGenerator, Dict, Optional
 
 from gwen_agent import GwenAgent
+from gwen_agent.providers import get_provider_config, ProviderConfig, PROVIDER_REGISTRY, list_providers
 
 logger = logging.getLogger("gwen_bridge")
 
-# Singleton agent instance
+# Cached provider config + singleton agent
+_current_provider: Optional[ProviderConfig] = None
 _agent: Optional[GwenAgent] = None
 
 
+def get_provider() -> ProviderConfig:
+    """Get current provider config (cached)."""
+    global _current_provider
+    if _current_provider is None:
+        _current_provider = get_provider_config()
+    return _current_provider
+
+
 def get_agent() -> GwenAgent:
-    """Get or create the singleton GwenAgent instance."""
+    """Get or create the singleton GwenAgent instance using provider config."""
     global _agent
     if _agent is None:
-        model = os.environ.get("GWEN_MODEL", "unsloth/GLM-4.6V-Flash-GGUF:Q8_0")
-        base_url = os.environ.get("GWEN_BASE_URL", "http://127.0.0.1:8080/v1")
-        api_key = os.environ.get("GWEN_API_KEY", "")
-
+        cfg = get_provider()
         _agent = GwenAgent(
-            model=model,
-            base_url=base_url,
-            api_key=api_key,
-            generation_params={"temperature": 0.2, "max_tokens": 1024},
-            context_window=8192,
+            model=cfg.model,
+            base_url=cfg.base_url,
+            api_key=cfg.api_key,
+            generation_params=cfg.generation_params,
+            context_window=cfg.context_window,
             suppress_logs=True,
         )
         logger.info(
-            "GwenAgent initialized: model=%s base_url=%s",
-            model,
-            base_url,
+            "GwenAgent initialized: provider=%s model=%s base_url=%s",
+            cfg.provider, cfg.model, cfg.base_url,
         )
     return _agent
 
 
+def switch_provider(provider_name: str) -> ProviderConfig:
+    """Switch to a different provider and reset the agent."""
+    global _agent, _current_provider
+
+    cfg = get_provider_config(provider_name)
+    # Validate: required fields must be non-empty
+    if not cfg.base_url:
+        raise ValueError(f"Provider '{provider_name}' has no base_url configured. Set {provider_name.upper()}_API_URL.")
+    if not cfg.model:
+        raise ValueError(f"Provider '{provider_name}' has no model configured. Set {provider_name.upper()}_MODEL.")
+
+    _current_provider = cfg
+    _agent = GwenAgent(
+        model=cfg.model,
+        base_url=cfg.base_url,
+        api_key=cfg.api_key,
+        generation_params=cfg.generation_params,
+        context_window=cfg.context_window,
+        suppress_logs=True,
+    )
+    logger.info(
+        "Switched provider: %s → model=%s base_url=%s",
+        cfg.provider, cfg.model, cfg.base_url,
+    )
+    return cfg
+
+
 def reset_agent() -> None:
     """Force re-initialization on next call."""
-    global _agent
+    global _agent, _current_provider
     _agent = None
+    _current_provider = None
+
+
+def get_provider_info() -> dict:
+    """Return current provider info for dashboard display."""
+    cfg = get_provider()
+    return {
+        "provider": cfg.provider,
+        "model": cfg.model,
+        "base_url": cfg.base_url,
+        "available": sorted(PROVIDER_REGISTRY.keys()),
+    }
 
 
 class GwenStreamingChat:
