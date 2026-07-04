@@ -61,6 +61,10 @@
                 {% set nav_items = [
                     ('/', 'dashboard', 'fa-solid fa-grid-2', 'Dashboard'),
                     ('/chat', 'chat', 'fa-solid fa-comments', 'Chat'),
+                    ('/sessions', 'sessions', 'fa-solid fa-list-check', 'Sessions'),
+                    ('/channels', 'channels', 'fa-solid fa-tower-broadcast', 'Channels'),
+                    ('/config', 'config', 'fa-solid fa-gear', 'Config'),
+                    ('/health', 'health', 'fa-solid fa-heart-pulse', 'Health'),
                 ] %}
                 {% for href, id, icon, label in nav_items %}
                 <a href="{{ href }}"

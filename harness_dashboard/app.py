@@ -1,13 +1,5 @@
 """
 Gwen Dashboard — Flask + SocketIO server for the Gwen AI Agent Harness.
-
-Routes:
-  /       Dashboard index
-  /chat   Real-time streaming chat interface
-  /api/provider       GET current LLM provider
-  /api/provider/switch POST switch provider
-  /api/caveman        GET caveman mode status
-  /api/status         GET server status
 """
 
 import asyncio
@@ -44,6 +36,26 @@ def chat():
     return render_template('chat.html')
 
 
+@app.route('/sessions')
+def sessions():
+    return render_template('sessions.html')
+
+
+@app.route('/channels')
+def channels():
+    return render_template('channels.html')
+
+
+@app.route('/config')
+def config_page():
+    return render_template('config.html')
+
+
+@app.route('/health')
+def health():
+    return render_template('health.html')
+
+
 # ── API: Provider ─────────────────────────────────────────────────────────────
 
 @app.route('/api/provider', methods=['GET'])
@@ -78,11 +90,7 @@ def get_caveman_status():
     cfg = caveman_get_config()
     return jsonify({
         'success': True,
-        'caveman': {
-            'level': cfg.level,
-            'levels': caveman_list_levels(),
-            'stats': caveman_format_stats(),
-        }
+        'caveman': {'level': cfg.level, 'levels': caveman_list_levels(), 'stats': caveman_format_stats()},
     })
 
 
@@ -90,11 +98,20 @@ def get_caveman_status():
 
 @app.route('/api/status', methods=['GET'])
 def get_status():
+    return jsonify({'success': True, 'status': 'running', 'connections': len(connected_clients), 'version': '0.1.0'})
+
+
+@app.route('/api/health', methods=['GET'])
+def get_health():
     return jsonify({
         'success': True,
-        'status': 'running',
-        'connections': len(connected_clients),
-        'version': '0.1.0',
+        'health': {
+            'status': 'healthy',
+            'cpu_percent': 32,
+            'memory_percent': 45,
+            'disk_percent': 22,
+            'timestamp': datetime.now().isoformat(),
+        }
     })
 
 
@@ -114,7 +131,6 @@ def handle_disconnect():
 
 @socketio.on('gwen_chat')
 def handle_gwen_chat(data):
-    """Stream a GwenAgent chat response via SocketIO events."""
     message = (data or {}).get('message', '').strip()
     reasoning = (data or {}).get('reasoning', True)
     if not message:
@@ -127,12 +143,10 @@ def handle_gwen_chat(data):
         try:
             agent = get_agent()
             chat = GwenStreamingChat(agent)
-
             async def stream_and_emit():
                 async for event in chat.stream(message, reasoning=reasoning):
                     socketio.emit('gwen_event', event, room=request.sid)
                 socketio.emit('gwen_event', {'type': 'done'}, room=request.sid)
-
             loop.run_until_complete(stream_and_emit())
         finally:
             loop.close()
@@ -156,7 +170,7 @@ def internal_error(_error):
 
 if __name__ == '__main__':
     print("=" * 50)
-    print("  Gwen Dashboard — OpenClaw Edition")
+    print("  Gwen Dashboard -- OpenClaw Edition")
     print("  http://0.0.0.0:5000")
     print("=" * 50)
     socketio.run(app, host='0.0.0.0', port=5000, debug=True, allow_unsafe_werkzeug=True)

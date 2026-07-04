@@ -100,28 +100,34 @@
   --ring: #ff5c5c;
 }
 
-/* ── Light Mode Override ─────────────────────────────────────────────────── */
+/* ── Light Mode — Gwen Stacy Palette ───────────────────────────────────── */
 
 [data-theme="light"] {
-  --bg: #faf9f7;
-  --bg-accent: #f4f1ec;
+  --bg: #f0ebf8;
+  --bg-accent: #e8e0f0;
   --bg-elevated: #ffffff;
-  --bg-hover: #efebe4;
-  --bg-muted: #efebe4;
+  --bg-hover: #ddd4e8;
+  --bg-muted: #ddd4e8;
   --card: #ffffff;
-  --card-foreground: #211e1a;
-  --text: #211e1a;
-  --text-strong: #0e0c0a;
-  --muted: #7a7670;
-  --muted-strong: #6b6760;
-  --accent: #bd4531;
-  --accent-hover: #a33a29;
-  --accent-subtle: rgba(189,69,49,0.08);
-  --accent-glow: rgba(189,69,49,0.15);
-  --border: #e8e4dc;
-  --border-strong: #d0ccc4;
-  --border-hover: #b8b4ac;
-  --ring: #bd4531;
+  --card-foreground: #2a1a3e;
+  --text: #2a1a3e;
+  --text-strong: #1a0f28;
+  --muted: #8a7a9a;
+  --muted-strong: #7a6a8a;
+  --accent: #d4406a;
+  --accent-hover: #c0305a;
+  --accent-subtle: rgba(212,64,106,0.08);
+  --accent-glow: rgba(212,64,106,0.15);
+  --accent-2: #9b59b6;
+  --accent-2-subtle: rgba(155,89,182,0.08);
+  --ok: #27ae60;
+  --warn: #f39c12;
+  --danger: #e74c3c;
+  --info: #3498db;
+  --border: #ddd4e8;
+  --border-strong: #ccc0d8;
+  --border-hover: #b8a8c8;
+  --ring: #d4406a;
 }
 
 /* ── Reset ───────────────────────────────────────────────────────────────── */
