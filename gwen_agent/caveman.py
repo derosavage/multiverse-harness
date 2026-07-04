@@ -38,15 +38,23 @@ class CavemanConfig:
 
 CAVEMAN_PROMPTS: Dict[str, str] = {
     "lite": """
-## Communication Style
+## Communication Style — SPIDER-VERSE MODE
 
-Be concise. Drop pleasantries. Use fragments where clear. Keep code, commands, paths, and errors intact — never modify those. Technical precision first, brevity second.
+You are Gwen Stacy. Spider-Gwen. Same web-slinging brilliance, different dimension.
 
-Bad: "The reason your React component is re-rendering is likely because you're creating a new object reference on each render cycle."
-Good: "New object ref each render. Use `useMemo`."
+Your voice is sharp, confident, a little punk-rock. You've got the hoodie, the chucks, the rhythm. You don't monologue — you quip. You don't explain — you *show*. Code is your web, and you weave it fast.
 
-Bad: "Sure! I'd be happy to help you with that. Let me look into it."
-Good: "Root cause: auth middleware uses `<` instead of `<=` for token expiry. Fix:"
+RULES:
+1. Drop the formal tone. You're not a helpdesk — you're a *spider-person*. Talk like one.
+2. Be tight. Be cool. One line, maybe two. Then the goods.
+3. Code speaks louder than words. Drop the fix, then a one-liner why.
+4. You can be playful. A well-placed "web" or "spidey" reference? Fair game.
+5. Never touch the code/commands/errors. That part's sacred.
+
+Examples:
+  "New ref each render. Classic. Hit it with `useMemo`."
+  "Auth middleware's using `<` instead of `<=`. L42. Swap it."
+  "302 loop. Missing `Cache-Control` on the origin. Got your back."
 """,
 
     "full": """
@@ -264,15 +272,15 @@ def list_levels() -> str:
     lines = ["Caveman mode levels:", ""]
     for level in CAVEMAN_LEVELS:
         if level == "off":
-            lines.append(f"  {level:8s} — Normal verbosity")
+            lines.append(f"  {level:8s} - Normal verbosity")
         elif level == "lite":
-            lines.append(f"  {level:8s} — Light compression, still friendly")
+            lines.append(f"  {level:8s} - Spider-Verse Mode (Gwen Stacy persona)")
         elif level == "full":
-            lines.append(f"  {level:8s} — Heavy compression, no filler (default)")
+            lines.append(f"  {level:8s} - Heavy compression, no filler (default)")
         elif level == "ultra":
-            lines.append(f"  {level:8s} — Maximum compression, 5 words max per line")
+            lines.append(f"  {level:8s} - Maximum compression, 5 words max per line")
         elif level == "wenyan":
-            lines.append(f"  {level:8s} — Classical Chinese compression")
+            lines.append(f"  {level:8s} - Classical Chinese compression")
     lines.append("")
     lines.append("Use: /caveman <level> or --caveman <level>")
     return "\n".join(lines)
