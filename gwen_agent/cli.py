@@ -12,14 +12,15 @@ from .providers import get_provider_config, list_providers
 def parse_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(
-        description="🕸️  Gwen — A Fury-powered AI agent harness",
+        description="Gwen -- A Fury-powered AI agent harness",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Examples:\n"
             "  gwen --provider openrouter\n"
             "  gwen --provider ollama\n"
             "  gwen --provider local\n"
-            "  gwen --model my-model --base-url http://localhost:8000/v1 --no-reasoning\n"
+            "  gwen --caveman full\n"
+            "  gwen --marketplace ~/agents --caveman ultra\n"
         ),
     )
 

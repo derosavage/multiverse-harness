@@ -106,28 +106,22 @@ def get_provider_config(provider_name: Optional[str] = None) -> ProviderConfig:
     spec = PROVIDER_REGISTRY.get(provider)
 
     if not spec:
-        # Fallback: use as custom provider with env var overrides
         provider = "custom"
         spec = PROVIDER_REGISTRY["custom"]
 
-    # Resolve API key
     api_key_env = spec.get("api_key_env", "")
     api_key = os.environ.get(api_key_env, "") if api_key_env else ""
 
-    # Resolve base URL
     base_url_env = spec.get("base_url_env")
     if base_url_env:
         base_url = os.environ.get(base_url_env, spec["base_url"])
     else:
         base_url = spec["base_url"]
-    # Allow global override
     base_url = os.environ.get("LLM_PROXY_URL", base_url)
 
-    # Resolve model
     model_env = spec.get("model_env", "")
     default_model = spec.get("default_model", "")
     model = os.environ.get(model_env, default_model) if model_env else default_model
-    # Allow dedicated code-gen model override
     model = os.environ.get("AI_CODE_GEN_MODEL", model)
 
     return ProviderConfig(
@@ -144,7 +138,7 @@ def list_providers() -> str:
     for name in sorted(PROVIDER_REGISTRY.keys()):
         spec = PROVIDER_REGISTRY[name]
         default = spec.get("default_model", "auto")
-        lines.append(f"  {name:12s} → {default}")
+        lines.append(f"  {name:12s} -> {default}")
     lines.append("")
     lines.append("Set LLM_PROVIDER=<name> in environment or .env file.")
     return "\n".join(lines)
