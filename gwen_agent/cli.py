@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import os
 import sys
 
 from .agent import GwenAgent
@@ -91,6 +92,19 @@ def parse_args() -> argparse.Namespace:
     )
 
     parser.add_argument(
+        "--marketplace",
+        type=str,
+        default=None,
+        help="Path to a clone of wshobson/agents marketplace (or set GWEN_MARKETPLACE env var)",
+    )
+
+    parser.add_argument(
+        "--list-plugins",
+        action="store_true",
+        help="List all available marketplace plugins and exit",
+    )
+
+    parser.add_argument(
         "--suppress-logs",
         action="store_true",
         help="Suppress Fury startup logs",
@@ -125,6 +139,21 @@ def main() -> None:
         "max_tokens": args.max_tokens,
     }
 
+    from .marketplace import MarketplaceManager
+
+    # Handle --list-plugins (no agent needed)
+    if args.list_plugins:
+        marketplace_path = args.marketplace or os.environ.get("GWEN_MARKETPLACE", "")
+        if not marketplace_path:
+            print("Error: No marketplace path. Set --marketplace <path> or GWEN_MARKETPLACE env var.")
+            sys.exit(1)
+        mm = MarketplaceManager(marketplace_root=marketplace_path)
+        plugin_dirs = mm.discover()
+        print(f"Found {len(plugin_dirs)} plugin(s) in {marketplace_path}:\n")
+        for d in plugin_dirs:
+            print(f"  {d}")
+        sys.exit(0)
+
     agent = GwenAgent(
         model=model,
         base_url=base_url,
@@ -133,6 +162,7 @@ def main() -> None:
         context_window=context_window,
         suppress_logs=args.suppress_logs,
         no_memory=args.no_memory,
+        marketplace_path=args.marketplace,
     )
 
     try:

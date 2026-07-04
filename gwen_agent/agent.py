@@ -8,6 +8,7 @@ from termcolor import cprint
 
 from fury import Agent, HistoryManager
 
+from .marketplace import MarketplaceManager
 from .memory import load_context_files, read_memory, write_memory
 from .personality import build_gwen_prompt
 from .tools import get_gwen_tools
@@ -49,16 +50,27 @@ class GwenAgent:
         client_options: Optional[Dict[str, Any]] = None,
         suppress_logs: bool = False,
         no_memory: bool = False,
+        marketplace_path: Optional[str] = None,
     ):
         self.model = model
         self.base_url = base_url
         self.no_memory = no_memory
 
+        # Load marketplace plugins (before building system prompt so it includes them)
+        self._marketplace = MarketplaceManager(marketplace_root=marketplace_path)
+        loaded = self._marketplace.load_all()
+        if loaded:
+            logger.info("Loaded %d marketplace plugins: %s", len(loaded), ", ".join(loaded))
+
         # Build the system prompt
         self.system_prompt = system_prompt_override or self._build_system_prompt()
 
-        # Load tools
+        # Load tools (filesystem + marketplace agents)
         self._tools = get_gwen_tools()
+        marketplace_tools = self._marketplace.get_agent_tools()
+        self._tools.extend(marketplace_tools)
+        if marketplace_tools:
+            logger.info("Registered %d marketplace agent tools", len(marketplace_tools))
 
         # Create the Fury Agent
         self._agent = Agent(
@@ -88,7 +100,12 @@ class GwenAgent:
         """Build Gwen's system prompt with context files."""
         cwd = os.getcwd()
         context_files = load_context_files() if not self.no_memory else []
-        return build_gwen_prompt(cwd=cwd, context_files=context_files)
+        marketplace_section = self._marketplace.build_marketplace_prompt() if self._marketplace.loaded_plugins else ""
+        return build_gwen_prompt(
+            cwd=cwd,
+            context_files=context_files,
+            marketplace_section=marketplace_section,
+        )
 
     # ── Properties ────────────────────────────────────────────────────────────
 

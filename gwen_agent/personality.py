@@ -45,6 +45,7 @@ def build_gwen_prompt(
     cwd: str,
     context_files: list[tuple[str, str]] | None = None,
     skills_section: str = "",
+    marketplace_section: str = "",
 ) -> str:
     """Build the full system prompt for Gwen."""
     now = datetime.now().astimezone()
@@ -103,6 +104,9 @@ def my_tool(query: str, emit):
 
     if skills_section:
         prompt += skills_section
+
+    if marketplace_section:
+        prompt += "\n\n" + marketplace_section
 
     prompt += (
         f"\n\n---\n"
