@@ -71,6 +71,35 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Dark Mode DEFAULT ─── (default is dark) ───────────────────────────── */
+:root, [data-theme="dark"] {
+  --bg: #0e1015;
+  --bg-accent: #13151b;
+  --bg-elevated: #191c24;
+  --bg-hover: #1f2330;
+  --bg-muted: #1f2330;
+  --card: #161920;
+  --card-foreground: #f0f0f2;
+  --text: #d4d4d8;
+  --text-strong: #f4f4f5;
+  --muted: #838387;
+  --muted-strong: #75757d;
+  --accent: #ff5c5c;
+  --accent-hover: #ff7070;
+  --accent-subtle: rgba(255,92,92,0.1);
+  --accent-glow: rgba(255,92,92,0.2);
+  --accent-2: #14b8a6;
+  --accent-2-subtle: rgba(20,184,166,0.1);
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --border: #1e2028;
+  --border-strong: #2e3040;
+  --border-hover: #3e4050;
+  --ring: #ff5c5c;
+}
+
 /* ── Light Mode Override ─────────────────────────────────────────────────── */
 
 [data-theme="light"] {
