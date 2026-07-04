@@ -863,6 +863,120 @@ code {
   font-weight: 500;
 }
 
+/* ── OpenClaw Chat Welcome ────────────────────────────────────────────── */
+.agent-chat__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 20px;
+  gap: 12px;
+  flex: 1;
+  animation: bubble-in var(--duration-normal) var(--ease-spring);
+}
+.agent-chat__welcome-glow {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  filter: blur(60px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.agent-chat__welcome h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin-top: 8px;
+}
+.agent-chat__avatar--large svg {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+.agent-chat__badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.agent-chat__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 500;
+}
+.agent-chat__hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 4px 0;
+}
+.agent-chat__hint kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 0.75rem;
+  font-family: inherit;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+}
+.agent-chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 480px;
+  margin-top: 8px;
+}
+.agent-chat__suggestion {
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.agent-chat__suggestion:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Stop Button ────────────────────────────────────────────────────────── */
+.btn-stop {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: all var(--duration-fast) var(--ease-out);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.btn-stop:hover {
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .empty-state {
   display: flex;
   flex-direction: column;
